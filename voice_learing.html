@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Learning App</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+
+<h2>🎤 Voice Learning App</h2>
+<button onclick="startListening()" style="font-size:20px;">Speak</button>
+<p id="status"></p>
+
+<script>
+const synth = window.speechSynthesis;
+
+function speak(text) {
+    const utter = new SpeechSynthesisUtterance(text);
+    synth.speak(utter);
+}
+
+speak("Welcome. Say open maths or open science");
+
+function startListening() {
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        let command = event.results[0][0].transcript.toLowerCase();
+        document.getElementById("status").innerText = "You said: " + command;
+
+        if (command.includes("math")) {
+            speak("Mathematics opened. Algebra is the study of numbers.");
+        } else if (command.includes("science")) {
+            speak("Science opened. Plants need sunlight to grow.");
+        } else {
+            speak("Sorry, command not recognized.");
+        }
+    };
+}
+</script>
+
+</body>
+</html>

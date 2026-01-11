@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spotify UI Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg: #121212;
+  --card: #181818;
+  --hover: #242424;
+  --text: #ffffff;
+  --sub: #b3b3b3;
+  --green: #1db954;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+header {
+  padding: 20px 30px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  background: linear-gradient(90deg, #2b0000, #000);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  color: var(--sub);
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  width: fit-content;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: red;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.filters span {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #2a2a2a;
+  cursor: pointer;
+}
+
+.filters span.active {
+  background: white;
+  color: black;
+}
+
+/* GRID */
+.section {
+  padding: 0 30px 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: var(--hover);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card h4 {
+  font-size: 16px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-content h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="">
+    <div class="hero-content">
+      <small>Advertisement</small>
+      <h1>Lolla India H&M collection just dropped.</h1>
+      <button>Shop now</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="active">All</span>
+    <span>Music</span>
+    <span>Podcasts</span>
+  </div>
+</header>
+
+<section class="section">
+  <h2 style="margin-bottom:15px;">Made For You</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f00000002c7caa36f9c49c62d07cbbf9b">
+      <h4>Liked Songs</h4>
+      <p>Your favourites</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f00000002b7e3b8c6d3c9eae91f50fcca">
+      <h4>Kavin</h4>
+      <p>Tamil Hits</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f00000002d1f7c2fd2c71f40b3b87b7a5">
+      <h4>Salim</h4>
+      <p>Trending Album</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f00000002f73a46f0b6a6f3b5c6a1f6b1">
+      <h4>Powerhouse</h4>
+      <p>Tamil Movie Songs</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f000000028fbf50b3f91cdb9a9c5c68c5">
+      <h4>Latest Tamil</h4>
+      <p>Fresh releases</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67706f00000002fdf0efdc2a1cbe5b9a6d3f2c">
+      <h4>Monica</h4>
+      <p>From Coolie</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Spotify UI Clone • Frontend Only • Educational Purpose
+</footer>
+
+</body>
+</html>
